@@ -1,0 +1,50 @@
+# Imron Athoriq Firjatulloh · Portfolio
+
+Personal site of a backend engineer, built with **React Native + Expo Router** and exported as a **static website**.
+The same code also runs as an iOS and Android app.
+
+- Home: hero, about, impact, numbered case studies, experience timeline, education & skills, publications, writing,
+  a **live API playground** and contact.
+- `/projects/<slug>`: ten case studies. `/articles/<slug>`: six articles on backend and full-stack engineering.
+- Every page is pre-rendered HTML with its own title, description, canonical URL and Open Graph tags.
+- Résumé: `public/Imron-Athoriq-Firjatulloh-CV.pdf`, generated from [`cv/cv.html`](cv/cv.html).
+
+The playground calls the [Auction Platform API](https://github.com/artysficial/auction-platform-api). When that API
+is not configured or is asleep, it switches to an in-browser simulator with the same data and bidding rules, and
+labels the responses as simulated.
+
+## Develop
+
+```bash
+npm install
+npm run web          # dev server in the browser
+npm start            # dev server; open on a phone with Expo Go
+npm run typecheck
+npm run build        # static site in dist/
+npx expo serve       # preview dist/ locally
+npm run cv           # re-print the CV PDF (needs Chrome or Edge)
+```
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/content/` | All text: profile, resume, projects, publications, articles (typed TypeScript) |
+| `src/app/` | Routes: `index`, `articles/[slug]`, `projects/[slug]`, `+html` (document), `+not-found` |
+| `src/components/` | Sections and UI primitives |
+| `src/lib/api.ts`, `simulator.ts` | Playground client and its offline fallback |
+| `src/lib/markdown.ts` | Small Markdown subset for article bodies, rendered with native components |
+
+To add an article, create `src/content/articles/<name>.ts` and add it to the list in `index.ts`. It gets a static
+page, metadata and a card on the home page automatically.
+
+## Deploy (Vercel)
+
+1. Import the repository in Vercel; `vercel.json` sets the build command and `dist/` output.
+2. Set `EXPO_PUBLIC_SITE_URL` to the site's URL and `EXPO_PUBLIC_API_URL` to the deployed API
+   (see `.env.example`).
+3. In the API's settings, set `CORS_ORIGINS` to the site's URL.
+
+## License
+
+Code: MIT. Written content and CV: © Imron Athoriq Firjatulloh.

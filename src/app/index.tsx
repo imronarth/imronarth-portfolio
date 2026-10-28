@@ -1,0 +1,73 @@
+import { useLocalSearchParams } from 'expo-router';
+import type { Metadata } from 'expo-router/server';
+import { useCallback, useRef, type ReactNode } from 'react';
+import { ScrollView, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { ApiPlayground } from '@/components/ApiPlayground';
+import { Contact } from '@/components/Contact';
+import { Hero } from '@/components/Hero';
+import { NAV_HEIGHT, NavBar } from '@/components/NavBar';
+import { About, Experience, Footer, Foundations, Publications, Work, Writing } from '@/components/sections';
+import { useBreakpoint } from '@/components/ui';
+import { profile, type SectionId } from '@/content/profile';
+import { colors } from '@/theme';
+
+export function generateMetadata(): Metadata {
+  const title = `${profile.name} · ${profile.role}`;
+  const description =
+    'Backend engineer in Jakarta building APIs, integrations and cloud IoT services for Indonesia’s automotive sector: ' +
+    'Laravel, Express.js, Azure IoT Hub and Service Bus. Case studies, articles and a live API playground.';
+  return {
+    title,
+    description,
+    alternates: { canonical: `${profile.siteUrl}/` },
+    openGraph: { title, description, url: `${profile.siteUrl}/`, type: 'profile', siteName: profile.name },
+    twitter: { card: 'summary', title, description },
+  };
+}
+
+export default function Home() {
+  const scroll = useRef<ScrollViewInstance>(null);
+  const offsets = useRef<Partial<Record<SectionId, number>>>({});
+  const pending = useRef<SectionId | null>(null);
+  const { isPhone } = useBreakpoint();
+  // arriving from another page: /?section=writing
+  const { section } = useLocalSearchParams<{ section?: SectionId }>();
+  if (section && pending.current === null && offsets.current[section] === undefined) pending.current = section;
+
+  const scrollTo = useCallback((id: SectionId, animated = true) => {
+    const y = id === 'top' ? 0 : (offsets.current[id] ?? 0) - NAV_HEIGHT - 8;
+    scroll.current?.scrollTo({ y: Math.max(0, y), animated });
+  }, []);
+
+  const register = (id: SectionId) => (event: LayoutChangeEvent) => {
+    offsets.current[id] = event.nativeEvent.layout.y;
+    if (pending.current === id) {
+      pending.current = null;
+      requestAnimationFrame(() => scrollTo(id, false));
+    }
+  };
+
+  const gap = isPhone ? 96 : 140;
+  const block = (id: SectionId, children: ReactNode) => (
+    <View nativeID={id} onLayout={register(id)} style={{ paddingTop: gap }}>{children}</View>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: NAV_HEIGHT }}>
+        <Hero onExplore={() => scrollTo('work')} onContact={() => scrollTo('contact')} />
+        {block('about', <About />)}
+        {block('work', <Work />)}
+        {block('experience', <Experience />)}
+        {block('foundations', <Foundations />)}
+        {block('publications', <Publications />)}
+        {block('writing', <Writing />)}
+        {block('api', <ApiPlayground />)}
+        {block('contact', <Contact />)}
+        <View style={{ height: gap }} />
+        <Footer onTop={() => scrollTo('top')} />
+      </ScrollView>
+      <NavBar onNavigate={scrollTo} />
+    </View>
+  );
+}

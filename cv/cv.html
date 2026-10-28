@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imron Athoriq Firjatulloh - Backend Engineer - CV</title>
+<meta name="author" content="Imron Athoriq Firjatulloh">
+<style>
+  /* A4, single column, real text (ATS-readable): `npm run cv` prints this to public/ */
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1d2126; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 9px; border-bottom: 2.2px solid #1d2126; }
+  h1 { font-size: 21pt; letter-spacing: -0.3px; line-height: 1.05; }
+  .role { font-size: 10.6pt; font-weight: 600; color: #d4600c; margin-top: 4px; letter-spacing: 0.2px; }
+  .contact { text-align: right; font-size: 8.8pt; color: #3c434b; line-height: 1.55; }
+  h2 { font-size: 9pt; letter-spacing: 1.6px; text-transform: uppercase; color: #d4600c; margin: 13px 0 6px; padding-bottom: 3px; border-bottom: 0.8px solid #d9dde2; }
+  .summary { color: #2b3138; }
+  .job { margin-bottom: 9px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; }
+  .job-title { font-weight: 700; font-size: 10pt; }
+  .job-org { color: #3c434b; }
+  .dates { color: #5a626b; white-space: nowrap; font-size: 8.9pt; }
+  ul { margin: 3px 0 0 14px; }
+  li { margin-bottom: 1.6px; padding-left: 2px; }
+  li::marker { color: #d4600c; }
+  b { font-weight: 700; color: #111; }
+  .stack { font-size: 8.5pt; color: #5a626b; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+  .item-title { font-weight: 700; }
+  .muted { color: #5a626b; }
+  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 3px 10px; }
+  .skills dt { font-weight: 700; }
+  .project { margin-bottom: 5px; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Imron Athoriq Firjatulloh</h1>
+    <p class="role">Backend Engineer · APIs, Integrations &amp; Cloud IoT</p>
+  </div>
+  <div class="contact">
+    Jakarta, Indonesia · +62 896-8491-2782<br>
+    <a href="mailto:imronarth@gmail.com">imronarth@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/imronaf/">linkedin.com/in/imronaf</a> · <a href="https://github.com/imronarth">github.com/imronarth</a><br>
+    <a href="https://imronarth.vercel.app">imronarth.vercel.app</a>
+  </div>
+</header>
+
+<h2>Profile</h2>
+<p class="summary">
+  Backend engineer at PT Serasi Autoraya (Astra International) building and maintaining the APIs behind IBID, a
+  high-volume automotive auction platform. Track record of measurable improvements in authentication reliability
+  (<b>−30%</b> login issues), API performance (<b>+20%</b>) and process automation (<b>−25%</b> manual work), plus
+  cloud IoT experience moving vehicle telemetry through Azure IoT Hub and Service Bus. Dual background in Information
+  Systems (GPA 3.89) and Instrumentation Engineering; comfortable from business requirements to database indexes to
+  embedded devices. Works in Agile/Scrum teams and uses AI-assisted engineering to ship faster.
+</p>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-head">
+    <div><span class="job-title">Backend Developer</span> · <span class="job-org">PT Serasi Autoraya (Astra International Group), Jakarta</span></div>
+    <div class="dates">Mar 2025 – Present</div>
+  </div>
+  <ul>
+    <li>Maintain and extend backend services and REST APIs for <b>IBID</b>, the company’s automotive auction platform supporting large-scale daily auction operations.</li>
+    <li>Integrated <b>Azure credential-based login</b> into the authentication flow, reducing login-related issues by <b>30%</b> and improving platform reliability.</li>
+    <li>Refactored backend services and optimised API endpoints, improving system performance by <b>20%</b>.</li>
+    <li>Built and optimised internal operational platforms, reducing manual processes by <b>25%</b> and improving administrative efficiency.</li>
+    <li>Translate operational stakeholders’ requirements into technical designs; deliver in Scrum with developers, QA engineers and business owners.</li>
+    <li>Apply AI-assisted engineering (Claude-based tooling) to debugging, refactoring and feature delivery.</li>
+  </ul>
+  <p class="stack">Laravel · PHP · REST APIs · Azure · MySQL · SQL Server</p>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div><span class="job-title">IoT Engineer Intern</span> · <span class="job-org">PT Serasi Autoraya (Astra International Group), Jakarta</span></div>
+    <div class="dates">Feb 2024 – Apr 2024</div>
+  </div>
+  <ul>
+    <li>Designed and built a <b>Flutter GPS tracking app</b> for real-time fleet monitoring and operational visibility.</li>
+    <li>Developed <b>Express.js</b> and <b>MongoDB</b> services processing vehicle telemetry via <b>Azure IoT Hub</b> and <b>Azure Service Bus</b>.</li>
+    <li>Improved telemetry delivery reliability and event-processing efficiency by <b>35%</b> through a scalable cloud architecture.</li>
+    <li>Researched and prototyped connected-vehicle systems for fleet and rental operations; designed device communication workflows with the engineering team.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div><span class="job-title">Backend Developer Intern</span> · <span class="job-org">PT Serasi Autoraya (Astra International Group), Jakarta</span></div>
+    <div class="dates">Jul 2023 – Dec 2023</div>
+  </div>
+  <ul>
+    <li>Developed and optimised backend features for the IBID auction platform in <b>Laravel (PHP)</b>.</li>
+    <li>Contributed to <b>Sourcing Management System 2.0</b>, accelerating procurement workflows by <b>20%</b>.</li>
+    <li>Reduced recurring bugs by <b>25%</b> through debugging, performance fixes and code optimisation.</li>
+    <li>Used <b>Docker</b> and <b>Nginx</b> to standardise local development and deployment workflows.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div><span class="job-title">IT Planning &amp; Budgeting Intern</span> · <span class="job-org">PT Pertamina Hulu Indonesia, Jakarta</span></div>
+    <div class="dates">Sep 2021 – Feb 2022</div>
+  </div>
+  <ul>
+    <li>Built plan-vs-actual IT budget dashboards, improving reporting clarity and decision-making efficiency by <b>40%</b>.</li>
+    <li>Built an electronic archive and document numbering web app in <b>CodeIgniter 4</b>, reducing manual document processing by <b>30%</b>.</li>
+    <li>Automated data processing for IT budgeting and reporting; produced materials for company-wide internal initiatives.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+<div class="project"><span class="item-title">Auction Platform API</span> <span class="muted">(open source, 2026)</span> — Node.js/Express vehicle-auction backend: JWT auth, bidding engine with optimistic locking, anti-sniping and idempotency keys, event-driven notifications with dead-lettering, GPS telemetry ingest, OpenAPI docs, Docker + Nginx, 37 automated tests, GitHub Actions CI.</div>
+<div class="project"><span class="item-title">Portfolio in React Native</span> <span class="muted">(2026)</span> — Expo Router app exported as a static website with per-page metadata and a live playground for the API above.</div>
+<div class="project"><span class="item-title">Human Motion Detection with ESP32-CAM &amp; LD2410</span> <span class="muted">(2024)</span> — Embedded IoT system using 24 GHz radar presence detection and Wi-Fi photo transmission (undergraduate thesis).</div>
+<div class="project"><span class="item-title">Banknote Authentication with Arduino Uno</span> <span class="muted">(2023)</span> — RGB colour-intensity measurement with LDR sensors to verify Indonesian Rupiah notes.</div>
+<div class="project"><span class="item-title">Multiclass Classification with TensorFlow</span> <span class="muted">(2022)</span> — Machine learning model built during AI/data science certification.</div>
+
+<h2>Education</h2>
+<div class="grid">
+  <div>
+    <div class="item-title">Bachelor of Instrumentation Engineering</div>
+    <div>Universitas Brawijaya, Malang · Sep 2020 – Jan 2025</div>
+    <div class="muted">GPA 3.47/4.00 · Microcontrollers, PLC, embedded systems, electronics</div>
+  </div>
+  <div>
+    <div class="item-title">Bachelor of Information Systems</div>
+    <div>Politeknik STMI Jakarta · Aug 2018 – Dec 2022</div>
+    <div class="muted">GPA 3.89/4.00 · Database design, ERP, business process analysis, UI/UX</div>
+  </div>
+</div>
+
+<h2>Publications</h2>
+<div class="project">Firjatulloh, I. A. (2024). <i>Sistem Deteksi Gerakan Manusia dengan Pengiriman Foto melalui WiFi Menggunakan ESP32CAM dan LD2410</i> [Undergraduate thesis, Universitas Brawijaya]. repository.ub.ac.id/id/eprint/235679</div>
+<div class="project">Firjatulloh, I. A. (2022). <i>Rancang Bangun Sistem Informasi Arsip Elektronik Menggunakan Framework CodeIgniter 4 pada Divisi IT di PT Pertamina Hulu Indonesia</i> [Thesis, Politeknik STMI Jakarta].</div>
+
+<h2>Technical Skills</h2>
+<dl class="skills">
+  <dt>Backend</dt><dd>PHP (Laravel, CodeIgniter 4), JavaScript / Node.js (Express.js), REST API design, authentication (Azure, JWT)</dd>
+  <dt>Cloud &amp; DevOps</dt><dd>Azure IoT Hub, Azure Service Bus, Docker, Nginx, Git</dd>
+  <dt>Databases</dt><dd>MySQL, SQL Server, Oracle Database, MongoDB</dd>
+  <dt>Mobile &amp; IoT</dt><dd>Flutter, ESP32 / ESP32-CAM, Arduino, embedded systems</dd>
+  <dt>Other</dt><dd>Python, Java · Agile / Scrum · Bizagi Modeler · ADempiere ERP</dd>
+</dl>
+
+<h2>Leadership</h2>
+<div class="job-head">
+  <div><span class="job-title">Programming Team Lead</span> · <span class="job-org">PyRoC (Physics Robotic Club), Universitas Brawijaya</span></div>
+  <div class="dates">Feb 2023 – Dec 2023</div>
+</div>
+<ul>
+  <li>Led the programming division for robotics projects: task distribution, timelines and coordination with multidisciplinary members.</li>
+</ul>
+
+<h2>Certifications</h2>
+<div class="grid">
+  <div>Elements of AI — MinnaLearn (2022)</div>
+  <div>Machine Learning Developer — Digital Talent Scholarship (2022)</div>
+  <div>Data Visualization with Python — Cognitive Class (2022)</div>
+  <div>Database Design &amp; Programming with SQL — Digital Talent Scholarship (2021)</div>
+</div>
+
+</body>
+</html>
