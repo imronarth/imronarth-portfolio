@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Constants from 'expo-constants';
 import { Link } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import type { ComponentProps, ReactNode } from 'react';
@@ -57,6 +58,11 @@ export function TagList({ items, tone }: { items: readonly string[]; tone?: 'def
 
 const isExternal = (href: string) => /^(https?:|mailto:|tel:)/.test(href) || href.endsWith('.pdf');
 
+// the site is served from a subpath (GitHub Pages project site); router links add it themselves,
+// plain file links such as the CV need it added
+const BASE_URL = (Constants.expoConfig?.experiments?.baseUrl ?? '').replace(/\/+$/, '');
+const withBase = (href: string) => (href.startsWith('/') ? `${BASE_URL}${href}` : href);
+
 async function openExternal(href: string) {
   if (href.startsWith('mailto:') || href.startsWith('tel:')) return Linking.openURL(href);
   // files such as the CV are served by the website, so the app opens them from there
@@ -91,7 +97,7 @@ export function AppLink({ href, children, style, accessibilityLabel, download }:
   if (Platform.OS === 'web') {
     const newTab = !href.startsWith('mailto:');
     // react-native-web renders a Pressable with href as a real <a> element
-    const anchor = { href, hrefAttrs: { target: newTab ? '_blank' : undefined, rel: newTab ? 'noopener' : undefined, download: download ? '' : undefined } };
+    const anchor = { href: withBase(href), hrefAttrs: { target: newTab ? '_blank' : undefined, rel: newTab ? 'noopener' : undefined, download: download ? '' : undefined } };
     return (
       <Pressable {...(anchor as object)} accessibilityLabel={accessibilityLabel} style={(state) => resolve(state as PressState).style}>
         {(state) => resolve(state as PressState).children}

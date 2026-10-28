@@ -17,7 +17,7 @@ export const publications = [
       'Firjatulloh, I. A. (2024). Sistem deteksi gerakan manusia dengan pengiriman foto melalui WiFi menggunakan ESP32CAM dan LD2410 [Undergraduate thesis, Universitas Brawijaya]. Brawijaya Knowledge Garden. https://repository.ub.ac.id/id/eprint/235679/',
   },
   {
-    type: 'Thesis',
+    type: 'Undergraduate thesis',
     year: '2022',
     title: 'Design and Development of an Electronic Archive Information System Using CodeIgniter 4 for the IT Division of PT Pertamina Hulu Indonesia',
     original: 'Rancang Bangun Sistem Informasi Arsip Elektronik Menggunakan Framework CodeIgniter 4 pada Divisi IT di PT Pertamina Hulu Indonesia',
@@ -30,6 +30,6 @@ export const publications = [
     href: 'http://repository.stmi.ac.id/',
     linkLabel: 'Politeknik STMI repository',
     citation:
-      'Firjatulloh, I. A. (2022). Rancang bangun sistem informasi arsip elektronik menggunakan framework CodeIgniter 4 pada Divisi IT di PT Pertamina Hulu Indonesia [Thesis, Politeknik STMI Jakarta].',
+      'Firjatulloh, I. A. (2022). Rancang bangun sistem informasi arsip elektronik menggunakan framework CodeIgniter 4 pada Divisi IT di PT Pertamina Hulu Indonesia [Undergraduate thesis, Politeknik STMI Jakarta].',
   },
 ];

@@ -38,12 +38,16 @@ npm run cv           # re-print the CV PDF (needs Chrome or Edge)
 To add an article, create `src/content/articles/<name>.ts` and add it to the list in `index.ts`. It gets a static
 page, metadata and a card on the home page automatically.
 
-## Deploy (Vercel)
+## Deploy (GitHub Pages)
 
-1. Import the repository in Vercel; `vercel.json` sets the build command and `dist/` output.
-2. Set `EXPO_PUBLIC_SITE_URL` to the site's URL and `EXPO_PUBLIC_API_URL` to the deployed API
-   (see `.env.example`).
-3. In the API's settings, set `CORS_ORIGINS` to the site's URL.
+Live at **https://artysficial.github.io/imronarth-portfolio/**.
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): typecheck, static export,
+publish to GitHub Pages. The site is served from the `/imronarth-portfolio` subpath, set as
+`experiments.baseUrl` in `app.json`.
+
+To point the API playground at a deployed API, add a repository variable `API_URL` (Settings → Secrets and
+variables → Actions → Variables) and set the API's `CORS_ORIGINS` to `https://artysficial.github.io`.
 
 ## License
 
