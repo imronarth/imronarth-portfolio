@@ -13,6 +13,14 @@ The playground calls the [Auction Platform API](https://github.com/artysficial/a
 is not configured or is asleep, it switches to an in-browser simulator with the same data and bidding rules, and
 labels the responses as simulated.
 
+## Contact form
+
+Messages are sent straight to `imronarth@gmail.com` through [FormSubmit](https://formsubmit.co) (no account or
+server needed; see [`src/lib/contact.ts`](src/lib/contact.ts)). Replying to the notification email answers the
+visitor directly. **One-time step:** the first message triggers an activation email from FormSubmit to that inbox;
+click its link once, or messages are not delivered. If the service is unreachable, the visitor is offered their own
+email app instead. To use another service, set `EXPO_PUBLIC_CONTACT_ENDPOINT`.
+
 ## Develop
 
 ```bash

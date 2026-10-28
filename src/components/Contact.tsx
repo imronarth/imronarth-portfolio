@@ -2,32 +2,46 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Linking, StyleSheet, Text, TextInput, View } from 'react-native';
 import { profile } from '@/content/profile';
+import { mailtoLink, sendContactMessage } from '@/lib/contact';
 import { colors, fonts, radius } from '@/theme';
 import { AppLink, Body, Button, Card, Container, IconBox, useBreakpoint, type IconName } from './ui';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// A static site has no server to send mail, so the form prepares the email in the visitor's own
-// mail app. Nothing is stored anywhere, and the visitor sees exactly what will be sent.
+type Status = 'idle' | 'sending' | 'sent' | 'failed';
+
+// Sends the message straight to Imron's inbox (see lib/contact.ts); the visitor's mail app is
+// only offered as a fallback if the mail service cannot be reached.
 function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [error, setError] = useState<string | null>(null);
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  // a field people cannot see; bots that fill in every input give themselves away
+  const [trap, setTrap] = useState('');
 
   const update = (field: keyof typeof form) => (value: string) => {
     setForm({ ...form, [field]: value });
     setError(null);
+    if (status !== 'sending') setStatus('idle');
   };
 
+  const message = () => ({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() });
+
   const submit = async () => {
+    if (status === 'sending') return;
     if (form.name.trim().length < 2) return setError('Please add your name.');
     if (!EMAIL.test(form.email.trim())) return setError('Please add a valid email address so I can reply.');
     if (form.message.trim().length < 10) return setError('Please write a message of at least 10 characters.');
+    if (trap) return setStatus('sent');
 
-    const subject = `Portfolio enquiry from ${form.name.trim()}`;
-    const body = `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`;
-    await Linking.openURL(`mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
-    setOpened(true);
+    setStatus('sending');
+    try {
+      await sendContactMessage(message());
+      setStatus('sent');
+      setForm({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('failed');
+    }
   };
 
   const field = (key: keyof typeof form, placeholder: string, options: Partial<React.ComponentProps<typeof TextInput>> = {}) => (
@@ -48,10 +62,29 @@ function ContactForm() {
       {field('name', 'Your name', { autoComplete: 'name', maxLength: 100 })}
       {field('email', 'Your email', { autoComplete: 'email', keyboardType: 'email-address', autoCapitalize: 'none', maxLength: 254 })}
       {field('message', 'What would you like to build?', { multiline: true, maxLength: 4000 })}
+      <TextInput value={trap} onChangeText={setTrap} style={styles.trap} tabIndex={-1} aria-hidden autoComplete="off" importantForAutofill="no" />
       {error ? <Text style={[styles.note, { color: colors.danger }]}>{error}</Text> : null}
-      {opened ? <Text style={[styles.note, { color: colors.live }]}>Your email app should now be open with the message ready. If not, write to {profile.email}.</Text> : null}
-      <Button label="Send message" icon="paper-plane-outline" onPress={submit} />
-      <Text style={styles.note}>Opens your email app with the message ready to send. Nothing is stored on this site.</Text>
+      {status === 'sent' ? (
+        <View style={styles.banner}>
+          <Ionicons name="checkmark-circle" size={18} color={colors.live} />
+          <Text style={[styles.note, { color: colors.live, flex: 1 }]}>Thanks, your message has been sent. I will reply by email.</Text>
+        </View>
+      ) : null}
+      {status === 'failed' ? (
+        <View style={{ gap: 10 }}>
+          <Text style={[styles.note, { color: colors.danger }]}>
+            Sorry, the message could not be sent right now. You can send it from your email app instead, or write to {profile.email}.
+          </Text>
+          <Button label="Open in my email app" icon="mail-outline" variant="outline" small onPress={() => Linking.openURL(mailtoLink(message()))} />
+        </View>
+      ) : null}
+      <Button
+        label={status === 'sending' ? 'Sending…' : 'Send message'}
+        icon={status === 'sending' ? 'hourglass-outline' : 'paper-plane-outline'}
+        onPress={submit}
+        disabled={status === 'sending'}
+      />
+      <Text style={styles.note}>Your message goes straight to my inbox, and I will reply by email.</Text>
     </Card>
   );
 }
@@ -120,4 +153,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.bgElevated,
   },
   note: { color: colors.textDim, fontFamily: fonts.body, fontSize: 13, lineHeight: 20 },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: radius.md, backgroundColor: colors.bgElevated, borderWidth: 1, borderColor: colors.border },
+  trap: { position: 'absolute', width: 1, height: 1, opacity: 0, left: -9999 },
 });
