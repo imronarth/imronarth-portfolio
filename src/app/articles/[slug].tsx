@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import type { Metadata } from 'expo-router/server';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { avatar } from '@/content/assets';
 import { ArticleBody } from '@/components/ArticleBody';
 import { Page } from '@/components/Page';
 import { AppLink, Button, Card } from '@/components/ui';
@@ -22,7 +23,7 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
     description: article.description,
     alternates: { canonical: url },
     authors: { name: profile.name, url: profile.siteUrl },
-    openGraph: { title: article.title, description: article.description, url, type: 'article', publishedTime: article.date, authors: [profile.name] },
+    openGraph: { title: article.title, description: article.description, url, type: 'article', publishedTime: article.date, authors: [profile.name], images: `${profile.siteUrl}/avatar.png` },
     twitter: { card: 'summary', title: article.title, description: article.description },
   };
 }
@@ -42,7 +43,7 @@ export default function ArticleScreen() {
       <Text style={styles.lead}>{article.description}</Text>
 
       <View style={styles.byline}>
-        <View style={styles.avatar}><Text style={styles.avatarText}>IA</Text></View>
+        <Image source={avatar} style={styles.avatar} accessibilityLabel={`Memoji of ${profile.name}`} />
         <View>
           <Text style={styles.author}>{profile.name}</Text>
           <Text style={styles.authorRole}>{profile.role} · {profile.employer}</Text>
@@ -73,8 +74,7 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -1, marginTop: 16 },
   lead: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 19, lineHeight: 30, marginTop: 18 },
   byline: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 24, marginVertical: 28, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
-  avatar: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: colors.onAccent, fontFamily: fonts.display, fontSize: 16 },
+  avatar: { width: 52, height: 52 },
   author: { color: colors.text, fontFamily: fonts.bodySemiBold, fontSize: 15 },
   authorRole: { color: colors.textDim, fontFamily: fonts.body, fontSize: 13.5, marginTop: 2 },
   share: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 40, paddingTop: 28, borderTopWidth: 1, borderTopColor: colors.border },

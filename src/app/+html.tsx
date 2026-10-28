@@ -1,5 +1,6 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
+import { profile } from '@/content/profile';
 import { palettes, themeCss } from '@/theme';
 
 // The HTML document around every statically rendered page (web only, runs at build time).
@@ -15,6 +16,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="theme-color" content={palettes.dark.bg} media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content={palettes.light.bg} media="(prefers-color-scheme: light)" />
         <meta name="author" content="Imron Athoriq Firjatulloh" />
+        <link rel="apple-touch-icon" href={`${profile.siteUrl}/avatar.png`} />
         {/* theme, intro and reveal flags are set before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

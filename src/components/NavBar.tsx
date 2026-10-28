@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { avatar } from '@/content/assets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { navItems, profile, type SectionId } from '@/content/profile';
 import { colors, fonts, layout } from '@/theme';
@@ -37,7 +38,7 @@ export function NavBar({ onNavigate }: { onNavigate?: (id: SectionId) => void })
 
   const brand = (
     <View style={styles.brandRow}>
-      <View style={styles.logo}><Text style={styles.logoText}>IA</Text></View>
+      <Image source={avatar} style={styles.logo} accessibilityLabel={`Memoji of ${profile.name}`} />
       <Text style={styles.brand}>{profile.shortName}<Text style={{ color: colors.accent }}>.</Text></Text>
     </View>
   );
@@ -83,8 +84,7 @@ const styles = StyleSheet.create({
   },
   inner: { height: NAV_HEIGHT, width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logo: { width: 34, height: 34, borderRadius: 10, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  logoText: { color: colors.onAccent, fontFamily: fonts.display, fontSize: 15, letterSpacing: -0.5 },
+  logo: { width: 40, height: 40 },
   brand: { color: colors.text, fontFamily: fonts.display, fontSize: 19, letterSpacing: -0.4 },
   links: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   linkHit: { paddingHorizontal: 12, paddingVertical: 8 },

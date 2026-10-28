@@ -22,8 +22,8 @@ export function generateMetadata(): Metadata {
     title,
     description,
     alternates: { canonical: `${profile.siteUrl}/` },
-    openGraph: { title, description, url: `${profile.siteUrl}/`, type: 'profile', siteName: profile.name },
-    twitter: { card: 'summary', title, description },
+    openGraph: { title, description, url: `${profile.siteUrl}/`, type: 'profile', siteName: profile.name, images: `${profile.siteUrl}/avatar.png` },
+    twitter: { card: 'summary', title, description, images: `${profile.siteUrl}/avatar.png` },
   };
 }
 
