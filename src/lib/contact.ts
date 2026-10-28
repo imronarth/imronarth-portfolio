@@ -1,42 +1,65 @@
 import { profile } from '@/content/profile';
 
-// The site is static (GitHub Pages), so messages go through FormSubmit, a form-to-email service
-// that needs no account: it emails every submission to the address in the URL. The first
-// submission sends an activation link to that inbox, which must be clicked once.
-// Point EXPO_PUBLIC_CONTACT_ENDPOINT at another service (or your own API) to replace it.
-const ENDPOINT = process.env.EXPO_PUBLIC_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${profile.email}`;
-const TIMEOUT_MS = 15_000;
+// The site is static (GitHub Pages), so messages go through a form-to-email service:
+//  - Web3Forms, when EXPO_PUBLIC_WEB3FORMS_KEY is set (fast; the key is created for the
+//    receiving address at web3forms.com and arrives in that inbox), otherwise
+//  - FormSubmit, which needs no key but must be activated once from the receiving inbox,
+//    and can take up to a minute to answer.
+const WEB3FORMS_KEY = process.env.EXPO_PUBLIC_WEB3FORMS_KEY;
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${profile.email}`;
+// FormSubmit has been seen taking ~60 s; Web3Forms answers in about a second
+const TIMEOUT_MS = WEB3FORMS_KEY ? 20_000 : 75_000;
 
 export type ContactMessage = { name: string; email: string; message: string };
 
-export async function sendContactMessage({ name, email, message }: ContactMessage): Promise<void> {
+export class ContactError extends Error {
+  constructor(public kind: 'not-activated' | 'timeout' | 'failed', message: string) {
+    super(message);
+  }
+}
+
+const subjectOf = (name: string) => `Portfolio enquiry from ${name}`;
+
+function request({ name, email, message }: ContactMessage) {
+  if (WEB3FORMS_KEY) {
+    return {
+      url: 'https://api.web3forms.com/submit',
+      body: { access_key: WEB3FORMS_KEY, subject: subjectOf(name), from_name: 'Portfolio contact form', replyto: email, name, email, message },
+    };
+  }
+  return {
+    url: FORMSUBMIT_URL,
+    // _replyto: replying to the notification email answers the visitor directly
+    body: { name, email, message, _subject: subjectOf(name), _replyto: email, _template: 'table', _captcha: 'false' },
+  };
+}
+
+export async function sendContactMessage(contact: ContactMessage): Promise<void> {
+  const { url, body } = request(contact);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+  let response: Response;
   try {
-    const response = await fetch(ENDPOINT, {
+    response = await fetch(url, {
       method: 'POST',
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `Portfolio enquiry from ${name}`,
-        // replying to the notification email answers the visitor directly
-        _replyto: email,
-        _template: 'table',
-        _captcha: 'false',
-      }),
+      body: JSON.stringify(body),
     });
-    const result = await response.json().catch(() => ({}));
-    // FormSubmit answers 200 with success "false" when, for example, the form is not activated yet
-    if (!response.ok || String(result.success) !== 'true') {
-      throw new Error(result.message || `The mail service answered ${response.status}`);
-    }
+  } catch (error) {
+    throw new ContactError(controller.signal.aborted ? 'timeout' : 'failed', String(error));
   } finally {
     clearTimeout(timer);
+  }
+
+  const result = await response.json().catch(() => ({}));
+  // both services answer 200 with success false for problems such as a form not yet activated
+  if (!response.ok || String(result.success) !== 'true') {
+    const text = String(result.message ?? `The mail service answered ${response.status}`);
+    throw new ContactError(/activat/i.test(text) ? 'not-activated' : 'failed', text);
   }
 }
 
 export const mailtoLink = ({ name, email, message }: ContactMessage) =>
-  `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
+  `mailto:${profile.email}?subject=${encodeURIComponent(subjectOf(name))}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;

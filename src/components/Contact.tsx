@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Linking, StyleSheet, Text, TextInput, View } from 'react-native';
 import { profile } from '@/content/profile';
-import { mailtoLink, sendContactMessage } from '@/lib/contact';
+import { ContactError, mailtoLink, sendContactMessage } from '@/lib/contact';
 import { colors, fonts, radius } from '@/theme';
 import { AppLink, Body, Button, Card, Container, IconBox, useBreakpoint, type IconName } from './ui';
 
@@ -18,6 +18,7 @@ function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   // a field people cannot see; bots that fill in every input give themselves away
   const [trap, setTrap] = useState('');
+  const [slow, setSlow] = useState(false);
 
   const update = (field: keyof typeof form) => (value: string) => {
     setForm({ ...form, [field]: value });
@@ -35,12 +36,18 @@ function ContactForm() {
     if (trap) return setStatus('sent');
 
     setStatus('sending');
+    setSlow(false);
+    const slowTimer = setTimeout(() => setSlow(true), 6000);
     try {
       await sendContactMessage(message());
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
-    } catch {
+    } catch (failure) {
+      // the reason (not activated, timeout, …) is for whoever maintains the site, not the visitor
+      console.warn('Contact form:', failure instanceof ContactError ? `${failure.kind}: ${failure.message}` : failure);
       setStatus('failed');
+    } finally {
+      clearTimeout(slowTimer);
     }
   };
 
@@ -64,6 +71,9 @@ function ContactForm() {
       {field('message', 'What would you like to build?', { multiline: true, maxLength: 4000 })}
       <TextInput value={trap} onChangeText={setTrap} style={styles.trap} tabIndex={-1} aria-hidden autoComplete="off" importantForAutofill="no" />
       {error ? <Text style={[styles.note, { color: colors.danger }]}>{error}</Text> : null}
+      {status === 'sending' && slow ? (
+        <Text style={styles.note}>Still sending… the mail service can take up to a minute. Please keep this page open.</Text>
+      ) : null}
       {status === 'sent' ? (
         <View style={styles.banner}>
           <Ionicons name="checkmark-circle" size={18} color={colors.live} />
