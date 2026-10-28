@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   callout: { borderLeftWidth: 3, borderLeftColor: colors.accent, backgroundColor: colors.accentSoft, padding: 18, borderRadius: radius.sm },
   listRow: { flexDirection: 'row', gap: 12, paddingLeft: 4 },
   marker: { color: colors.accent, fontFamily: fonts.mono, fontSize: 14, lineHeight: 29, minWidth: 18 },
-  codeBlock: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: '#0B0D10', padding: 18 },
+  codeBlock: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.codeBg, padding: 18 },
   codeLang: { color: colors.textDim, fontFamily: fonts.mono, fontSize: 11, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 10 },
   code: { color: colors.text, fontFamily: fonts.mono, fontSize: 13.5, lineHeight: 22 },
 });

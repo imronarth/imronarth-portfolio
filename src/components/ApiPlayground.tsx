@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   method: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', minWidth: 38 },
   presetLabel: { color: colors.text, fontFamily: fonts.bodySemiBold, fontSize: 14.5, flexShrink: 1 },
   presetHint: { color: colors.textDim, fontFamily: fonts.body, fontSize: 12.5, marginLeft: 48 },
-  console: { flex: 1, minHeight: 520, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: '#0B0D10', overflow: 'hidden' },
+  console: { flex: 1, minHeight: 520, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.codeBg, overflow: 'hidden' },
   consoleBar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.bgElevated },
   modeDot: { width: 8, height: 8, borderRadius: 4 },
   consoleMode: { color: colors.textMuted, fontFamily: fonts.mono, fontSize: 12, flexShrink: 1 },
@@ -232,6 +232,6 @@ const styles = StyleSheet.create({
   responseScroll: { maxHeight: 440, paddingHorizontal: 18, paddingVertical: 14 },
   json: { fontFamily: fonts.mono, fontSize: 12.5, lineHeight: 20 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, padding: 32 },
-  loading: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, backgroundColor: 'rgba(11, 13, 16, 0.92)', borderTopWidth: 1, borderTopColor: colors.border },
+  loading: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, backgroundColor: colors.overlay, borderTopWidth: 1, borderTopColor: colors.border },
   footer: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
 });

@@ -130,7 +130,7 @@ export function Button({ label, icon, variant = 'primary', href, onPress, disabl
     variant === 'primary' && styles.buttonPrimary,
     variant === 'outline' && styles.buttonOutline,
     variant === 'ghost' && styles.buttonGhost,
-    hovered && (variant === 'primary' ? { backgroundColor: '#FF8D3A' } : { borderColor: colors.textDim, backgroundColor: colors.card }),
+    hovered && (variant === 'primary' ? { backgroundColor: colors.accentHover } : { borderColor: colors.textDim, backgroundColor: colors.card }),
     pressed && { transform: [{ scale: 0.98 }] },
     disabled && { opacity: 0.5 },
   ];

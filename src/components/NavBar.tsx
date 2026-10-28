@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { navItems, profile, type SectionId } from '@/content/profile';
 import { colors, fonts, layout } from '@/theme';
+import { ThemeToggle } from './ThemeToggle';
 import { AppLink, Button, useBreakpoint } from './ui';
 
 export const NAV_HEIGHT = 68;
@@ -47,12 +48,16 @@ export function NavBar({ onNavigate }: { onNavigate?: (id: SectionId) => void })
         {onNavigate ? <Pressable onPress={() => go('top')} accessibilityLabel="Back to top">{brand}</Pressable> : <AppLink href="/">{brand}</AppLink>}
 
         {isPhone ? (
-          <Pressable onPress={() => setOpen(!open)} style={styles.menuButton} accessibilityLabel={open ? 'Close menu' : 'Open menu'}>
-            <Ionicons name={open ? 'close' : 'menu'} size={22} color={colors.text} />
-          </Pressable>
+          <View style={styles.links}>
+            <ThemeToggle />
+            <Pressable onPress={() => setOpen(!open)} style={styles.menuButton} accessibilityLabel={open ? 'Close menu' : 'Open menu'}>
+              <Ionicons name={open ? 'close' : 'menu'} size={22} color={colors.text} />
+            </Pressable>
+          </View>
         ) : (
           <View style={styles.links}>
             {navItems.map(({ id, label }) => item(id, label))}
+            <View style={{ marginHorizontal: 6 }}><ThemeToggle /></View>
             <Button label="Résumé" icon="download-outline" variant="outline" href={profile.cv} download small />
           </View>
         )}
@@ -73,7 +78,7 @@ export function NavBar({ onNavigate }: { onNavigate?: (id: SectionId) => void })
 const styles = StyleSheet.create({
   bar: {
     position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10,
-    backgroundColor: 'rgba(8, 9, 11, 0.82)', borderBottomWidth: 1, borderBottomColor: colors.border,
+    backgroundColor: colors.navBg, borderBottomWidth: 1, borderBottomColor: colors.border,
     ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(14px)' } as object) : {}),
   },
   inner: { height: NAV_HEIGHT, width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

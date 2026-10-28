@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   meta: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 28, rowGap: 6, marginTop: 34 },
   metaText: { color: colors.textDim, fontFamily: fonts.body, fontSize: 14 },
   metaStrong: { color: colors.textMuted, fontFamily: fonts.bodyMedium },
-  terminal: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: '#0B0D10', overflow: 'hidden' },
+  terminal: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.codeBg, overflow: 'hidden' },
   terminalBar: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.bgElevated },
   dot: { width: 11, height: 11, borderRadius: 6 },
   terminalTitle: { color: colors.textDim, fontFamily: fonts.mono, fontSize: 12, marginLeft: 10 },
