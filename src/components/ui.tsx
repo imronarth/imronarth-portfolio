@@ -2,18 +2,31 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import Constants from 'expo-constants';
 import { Link } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { profile } from '@/content/profile';
 import { colors, fonts, layout, radius } from '@/theme';
+import { Reveal, SplitHeading } from './motion';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
 // react-native-web reports hover on Pressable; the native types do not know about it
 type PressState = { pressed: boolean; hovered?: boolean };
 
+// Static rendering has no window, so pages are pre-rendered at a desktop size. The first browser
+// render must match that HTML (or React discards it), so the real size is used from the second
+// render on. Native apps use the real size straight away.
+const SERVER_VIEWPORT = { width: 1280, height: 800 };
+
+export function useViewport() {
+  const real = useWindowDimensions();
+  const [hydrated, setHydrated] = useState(Platform.OS !== 'web');
+  useEffect(() => setHydrated(true), []);
+  return hydrated ? { width: real.width, height: real.height } : SERVER_VIEWPORT;
+}
+
 export function useBreakpoint() {
-  const { width } = useWindowDimensions();
+  const { width } = useViewport();
   return { width, isPhone: width < layout.tablet, isDesktop: width >= layout.desktop };
 }
 
@@ -29,14 +42,14 @@ export function Container({ children, style, narrow }: { children: ReactNode; st
 export function SectionHeader({ index, eyebrow, title, intro }: { index?: string; eyebrow: string; title: string; intro?: string }) {
   const { isPhone } = useBreakpoint();
   return (
-    <View style={styles.sectionHeader}>
+    <Reveal style={styles.sectionHeader}>
       <Text style={styles.eyebrow}>
         {index ? <Text style={styles.eyebrowIndex}>{index} </Text> : null}
         {eyebrow}
       </Text>
-      <Text role="heading" aria-level={2} style={[styles.h2, isPhone && { fontSize: 34, lineHeight: 38 }]}>{title}</Text>
+      <SplitHeading text={title} style={[styles.h2, isPhone && { fontSize: 34, lineHeight: 38 }]} />
       {intro ? <Text style={styles.sectionIntro}>{intro}</Text> : null}
-    </View>
+    </Reveal>
   );
 }
 
@@ -84,11 +97,25 @@ export function AppLink({ href, children, style, accessibilityLabel, download }:
     children: typeof children === 'function' ? children(state) : children,
   });
 
+  // <Link asChild> spreads the child's style into an object: a style *function* is dropped and an
+  // array becomes {0: …, 1: …}. So router links track hover and press themselves and pass one
+  // flattened style object.
+  const [hovered, setHovered] = useState(false);
+  const [pressed, setPressed] = useState(false);
+
   if (!isExternal(href)) {
+    const resolved = resolve({ hovered, pressed });
     return (
       <Link href={href as never} asChild>
-        <Pressable accessibilityLabel={accessibilityLabel} style={(state) => resolve(state as PressState).style}>
-          {(state) => resolve(state as PressState).children}
+        <Pressable
+          accessibilityLabel={accessibilityLabel}
+          onHoverIn={() => setHovered(true)}
+          onHoverOut={() => setHovered(false)}
+          onPressIn={() => setPressed(true)}
+          onPressOut={() => setPressed(false)}
+          style={StyleSheet.flatten(resolved.style)}
+        >
+          {resolved.children}
         </Pressable>
       </Link>
     );

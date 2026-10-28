@@ -8,6 +8,7 @@ import { projectCategories, projects, type Project, type ProjectCategory } from 
 import { publications } from '@/content/publications';
 import { certifications, education, experience, leadership, skills } from '@/content/resume';
 import { colors, fonts, radius } from '@/theme';
+import { Reveal } from './motion';
 import { AppLink, Body, Button, Card, Container, IconBox, SectionHeader, Tag, TagList, useBreakpoint, type IconName } from './ui';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -33,42 +34,38 @@ function Grid({ columns, children, gap = 16 }: { columns: number; children: Reac
 export function About() {
   const columns = useColumns(3);
   const serviceColumns = useColumns(2, 2);
-  const { isPhone } = useBreakpoint();
 
   return (
     <Container>
-      <View style={styles.philosophy}>
-        <Text style={styles.eyebrowPlain}>The philosophy</Text>
-        <Text style={[styles.quote, isPhone && { fontSize: 28, lineHeight: 36 }]}>
-          “{profile.philosophy}”
-        </Text>
-      </View>
-
       <SectionHeader index="01" eyebrow="About" title="Engineering for operations" />
       <View style={{ gap: 18, maxWidth: 780 }}>
-        {profile.about.map((paragraph) => <Body key={paragraph} style={{ fontSize: 17, lineHeight: 28 }}>{paragraph}</Body>)}
+        {profile.about.map((paragraph, i) => (
+          <Reveal key={paragraph} delay={i}><Body style={{ fontSize: 17, lineHeight: 28 }}>{paragraph}</Body></Reveal>
+        ))}
       </View>
 
       <Text style={[styles.subheading, { marginTop: 56 }]}>Impact at a glance</Text>
       <Grid columns={columns}>
-        {profile.stats.map((stat) => (
-          <View key={stat.label} style={styles.stat}>
+        {profile.stats.map((stat, i) => (
+          <Reveal key={stat.label} delay={i % columns} style={styles.stat}>
             <Text style={styles.statValue}>{stat.value}</Text>
             <Text style={styles.statLabel}>{stat.label}</Text>
-          </View>
+          </Reveal>
         ))}
       </Grid>
 
       <Text style={[styles.subheading, { marginTop: 56 }]}>What I do</Text>
       <Grid columns={serviceColumns}>
-        {profile.services.map((service) => (
-          <Card key={service.title} style={styles.service}>
-            <IconBox name={service.icon as IconName} />
-            <View style={{ flex: 1, gap: 6 }}>
-              <Text style={styles.cardTitle}>{service.title}</Text>
-              <Body style={{ fontSize: 15, lineHeight: 24 }}>{service.text}</Body>
-            </View>
-          </Card>
+        {profile.services.map((service, i) => (
+          <Reveal key={service.title} delay={i % serviceColumns} style={{ height: '100%' }}>
+            <Card style={styles.service}>
+              <IconBox name={service.icon as IconName} />
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={styles.cardTitle}>{service.title}</Text>
+                <Body style={{ fontSize: 15, lineHeight: 24 }}>{service.text}</Body>
+              </View>
+            </Card>
+          </Reveal>
         ))}
       </Grid>
     </Container>
@@ -83,7 +80,7 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
     <AppLink
       href={`/projects/${project.slug}`}
       accessibilityLabel={`${project.title} case study`}
-      style={({ hovered }) => [styles.projectCard, featured && styles.projectFeatured, hovered && { borderColor: colors.accentBorder, backgroundColor: colors.cardHover }]}
+      style={({ hovered }) => [styles.projectCard, featured && styles.projectFeatured, hovered && { borderColor: colors.accentBorder, backgroundColor: colors.cardHover, transform: [{ translateY: -4 }] }]}
     >
       {({ hovered }) => (
         <>
@@ -129,8 +126,10 @@ export function Work() {
         ))}
       </View>
       <Grid columns={columns} gap={18}>
-        {shown.map((project) => (
-          <ProjectCard key={project.slug} project={project} index={projects.indexOf(project)} total={projects.length} />
+        {shown.map((project, i) => (
+          <Reveal key={project.slug} delay={i % columns} style={{ height: '100%' }}>
+            <ProjectCard project={project} index={projects.indexOf(project)} total={projects.length} />
+          </Reveal>
         ))}
       </Grid>
     </Container>
@@ -146,7 +145,7 @@ export function Experience() {
       <SectionHeader index="03" eyebrow="Experience" title="Where I’ve been" />
       <View>
         {experience.map((job, i) => (
-          <View key={`${job.role}-${job.start}`} style={[styles.job, isPhone && { flexDirection: 'column', gap: 10 }]}>
+          <Reveal key={`${job.role}-${job.start}`} style={[styles.job, isPhone && { flexDirection: 'column', gap: 10 }]}>
             <View style={[styles.jobAside, isPhone && { width: 'auto' }]}>
               <Text style={styles.jobDates}>{job.start} — {job.end}</Text>
               <Text style={styles.jobLocation}>{job.location}</Text>
@@ -169,7 +168,7 @@ export function Experience() {
               </View>
               <View style={{ marginTop: 16 }}><TagList items={job.stack} /></View>
             </View>
-          </View>
+          </Reveal>
         ))}
       </View>
     </Container>
@@ -185,14 +184,16 @@ export function Foundations() {
     <Container>
       <SectionHeader index="04" eyebrow="Foundations" title="Education & skills" />
       <Grid columns={columns}>
-        {education.map((school) => (
-          <Card key={school.school} style={{ gap: 6, height: '100%' }}>
-            <IconBox name="school-outline" />
-            <Text style={[styles.cardTitle, { marginTop: 12 }]}>{school.degree}</Text>
-            <Text style={styles.jobCompany}>{school.school} · {school.location}</Text>
-            <Text style={styles.small}>{school.dates} · GPA {school.gpa}</Text>
-            <Body style={{ fontSize: 15, lineHeight: 24, marginTop: 8 }}>{school.notes}</Body>
-          </Card>
+        {education.map((school, i) => (
+          <Reveal key={school.school} delay={i} style={{ height: '100%' }}>
+            <Card style={{ gap: 6, height: '100%' }}>
+              <IconBox name="school-outline" />
+              <Text style={[styles.cardTitle, { marginTop: 12 }]}>{school.degree}</Text>
+              <Text style={styles.jobCompany}>{school.school} · {school.location}</Text>
+              <Text style={styles.small}>{school.dates} · GPA {school.gpa}</Text>
+              <Body style={{ fontSize: 15, lineHeight: 24, marginTop: 8 }}>{school.notes}</Body>
+            </Card>
+          </Reveal>
         ))}
       </Grid>
 
@@ -216,11 +217,13 @@ export function Foundations() {
 
       <Text style={[styles.subheading, { marginTop: 48 }]}>Technical skills</Text>
       <Grid columns={skillColumns}>
-        {skills.map((group) => (
-          <Card key={group.title} style={{ gap: 14, height: '100%' }}>
-            <Text style={styles.skillTitle}>{group.title}</Text>
-            <TagList items={group.items} />
-          </Card>
+        {skills.map((group, i) => (
+          <Reveal key={group.title} delay={i % skillColumns} style={{ height: '100%' }}>
+            <Card style={{ gap: 14, height: '100%' }}>
+              <Text style={styles.skillTitle}>{group.title}</Text>
+              <TagList items={group.items} />
+            </Card>
+          </Reveal>
         ))}
       </Grid>
 
@@ -263,7 +266,8 @@ export function Publications() {
       <SectionHeader index="05" eyebrow="Publications" title="Research & theses" />
       <View style={{ gap: 18 }}>
         {publications.map((publication) => (
-          <Card key={publication.title} style={{ gap: 10 }}>
+          <Reveal key={publication.title}>
+          <Card style={{ gap: 10 }}>
             <Text style={styles.projectMeta}>{publication.type} · {publication.year}</Text>
             <Text style={[styles.cardTitle, { fontSize: 22, lineHeight: 29 }]}>{publication.title}</Text>
             <Text style={styles.original}>{publication.original}</Text>
@@ -279,6 +283,7 @@ export function Publications() {
             </View>
             <Text style={styles.citation} selectable>{publication.citation}</Text>
           </Card>
+          </Reveal>
         ))}
       </View>
     </Container>
@@ -291,7 +296,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <AppLink
       href={`/articles/${article.slug}`}
-      style={({ hovered }) => [styles.articleCard, hovered && { borderColor: colors.accentBorder, backgroundColor: colors.cardHover }]}
+      style={({ hovered }) => [styles.articleCard, hovered && { borderColor: colors.accentBorder, backgroundColor: colors.cardHover, transform: [{ translateY: -4 }] }]}
     >
       {({ hovered }) => (
         <>
@@ -322,7 +327,9 @@ export function Writing() {
         intro="Field notes from building auction, IoT and enterprise systems: authentication, performance, event-driven design and the tooling around them."
       />
       <Grid columns={columns} gap={18}>
-        {articles.map((article) => <ArticleCard key={article.slug} article={article} />)}
+        {articles.map((article, i) => (
+          <Reveal key={article.slug} delay={i % columns} style={{ height: '100%' }}><ArticleCard article={article} /></Reveal>
+        ))}
       </Grid>
     </Container>
   );
@@ -346,9 +353,6 @@ export function Footer({ onTop }: { onTop?: () => void }) {
 }
 
 export const styles = StyleSheet.create({
-  philosophy: { paddingVertical: 72, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, marginBottom: 96, gap: 20 },
-  eyebrowPlain: { color: colors.accent, fontFamily: fonts.mono, fontSize: 13, letterSpacing: 2, textTransform: 'uppercase' },
-  quote: { color: colors.text, fontFamily: fonts.displayMedium, fontSize: 40, lineHeight: 50, letterSpacing: -0.8, maxWidth: 940 },
   subheading: { color: colors.text, fontFamily: fonts.display, fontSize: 15, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 18 },
   stat: { paddingVertical: 22, borderTopWidth: 1, borderTopColor: colors.borderStrong, gap: 6 },
   statValue: { color: colors.accent, fontFamily: fonts.display, fontSize: 44, letterSpacing: -1.2 },

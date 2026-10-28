@@ -1,10 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import type { Metadata } from 'expo-router/server';
 import { useCallback, useRef, type ReactNode } from 'react';
-import { ScrollView, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { Animated, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import { ApiPlayground } from '@/components/ApiPlayground';
 import { Contact } from '@/components/Contact';
 import { Hero } from '@/components/Hero';
+import { Preloader } from '@/components/motion';
+import { ScrollExpand } from '@/components/ScrollExpand';
 import { NAV_HEIGHT, NavBar } from '@/components/NavBar';
 import { About, Experience, Footer, Foundations, Publications, Work, Writing } from '@/components/sections';
 import { useBreakpoint } from '@/components/ui';
@@ -27,6 +29,7 @@ export function generateMetadata(): Metadata {
 
 export default function Home() {
   const scroll = useRef<ScrollViewInstance>(null);
+  const scrollY = useRef(new Animated.Value(0)).current;
   const offsets = useRef<Partial<Record<SectionId, number>>>({});
   const pending = useRef<SectionId | null>(null);
   const { isPhone } = useBreakpoint();
@@ -54,8 +57,14 @@ export default function Home() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: NAV_HEIGHT }}>
+      <Animated.ScrollView
+        ref={scroll as never}
+        contentContainerStyle={{ paddingTop: NAV_HEIGHT }}
+        scrollEventThrottle={16}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })}
+      >
         <Hero onExplore={() => scrollTo('work')} onContact={() => scrollTo('contact')} />
+        <ScrollExpand scrollY={scrollY} />
         {block('about', <About />)}
         {block('work', <Work />)}
         {block('experience', <Experience />)}
@@ -66,8 +75,9 @@ export default function Home() {
         {block('contact', <Contact />)}
         <View style={{ height: gap }} />
         <Footer onTop={() => scrollTo('top')} />
-      </ScrollView>
+      </Animated.ScrollView>
       <NavBar onNavigate={scrollTo} />
+      <Preloader name={profile.name} />
     </View>
   );
 }
