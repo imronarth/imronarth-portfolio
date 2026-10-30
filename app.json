@@ -30,9 +30,6 @@
       "expo-router",
       "expo-font",
       "expo-web-browser"
-    ],
-    "experiments": {
-      "baseUrl": "/imronarth-portfolio"
-    }
+    ]
   }
 }
