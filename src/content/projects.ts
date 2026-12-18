@@ -1,6 +1,6 @@
 export const REPOS = {
   api: 'https://github.com/artysficial/auction-platform-api',
-  portfolio: 'https://github.com/imronAF/imronarth-portfolio',
+  portfolio: 'https://github.com/imronarth/imronarth-portfolio',
 };
 
 export type ProjectCategory = 'Backend' | 'Cloud & IoT' | 'Full stack' | 'Research';
