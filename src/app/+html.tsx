@@ -15,8 +15,10 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="theme-color" content={palettes.dark.bg} media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content={palettes.light.bg} media="(prefers-color-scheme: light)" />
-        <meta name="author" content="Imron Athoriq Firjatulloh" />
+        <meta name="author" content={profile.name} />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <link rel="apple-touch-icon" href={`${profile.siteUrl}/avatar.png`} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {/* theme, intro and reveal flags are set before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +36,59 @@ export default function Root({ children }: PropsWithChildren) {
     </html>
   );
 }
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${profile.siteUrl}/#person`,
+      name: profile.name,
+      alternateName: [profile.shortName, 'Imron Athoriq', 'imronarth'],
+      url: `${profile.siteUrl}/`,
+      image: `${profile.siteUrl}/avatar.png`,
+      email: `mailto:${profile.email}`,
+      jobTitle: profile.role,
+      description:
+        'Backend engineer in Jakarta, Indonesia building APIs, integrations and cloud IoT services with Laravel, Express.js and Azure.',
+      worksFor: {
+        '@type': 'Organization',
+        name: profile.employer,
+      },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universitas Brawijaya' },
+        { '@type': 'CollegeOrUniversity', name: 'Politeknik STMI Jakarta' },
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Jakarta',
+        addressCountry: 'ID',
+      },
+      sameAs: [profile.linkedin, profile.github, 'https://repository.ub.ac.id/id/eprint/235679/'],
+      knowsAbout: [
+        'Backend Engineering',
+        'Laravel',
+        'PHP',
+        'Node.js',
+        'Express.js',
+        'REST APIs',
+        'Azure IoT Hub',
+        'Azure Service Bus',
+        'MySQL',
+        'SQL Server',
+        'Docker',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.siteUrl}/#website`,
+      name: profile.name,
+      alternateName: 'imronarth',
+      url: `${profile.siteUrl}/`,
+      author: { '@id': `${profile.siteUrl}/#person` },
+    },
+  ],
+};
 
 const headScript = `(function () {
   var root = document.documentElement;

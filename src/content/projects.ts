@@ -1,5 +1,5 @@
 export const REPOS = {
-  api: 'https://github.com/artysficial/auction-platform-api',
+  api: 'https://github.com/imronarth/auction-platform-api',
   portfolio: 'https://github.com/imronarth/imronarth-portfolio',
 };
 

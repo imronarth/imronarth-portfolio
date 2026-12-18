@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imronarth.my.id/sitemap.xml

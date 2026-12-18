@@ -16,14 +16,39 @@ import { colors } from '@/theme';
 export function generateMetadata(): Metadata {
   const title = `${profile.name} · ${profile.role}`;
   const description =
-    'Backend engineer in Jakarta building APIs, integrations and cloud IoT services for Indonesia’s automotive sector: ' +
-    'Laravel, Express.js, Azure IoT Hub and Service Bus. Case studies, articles and a live API playground.';
+    `${profile.name} is a Backend Engineer in Jakarta building APIs, integrations and Azure cloud IoT services ` +
+    'with Laravel and Express.js.';
+  const url = `${profile.siteUrl}/`;
+  const avatarUrl = `${profile.siteUrl}/avatar.png`;
   return {
     title,
     description,
-    alternates: { canonical: `${profile.siteUrl}/` },
-    openGraph: { title, description, url: `${profile.siteUrl}/`, type: 'profile', siteName: profile.name, images: `${profile.siteUrl}/avatar.png` },
-    twitter: { card: 'summary', title, description, images: `${profile.siteUrl}/avatar.png` },
+    keywords: [
+      profile.name,
+      'Imron Athoriq',
+      'imronarth',
+      'Backend Engineer Indonesia',
+      'Backend Developer Jakarta',
+      'Laravel',
+      'Express.js',
+      'Azure IoT Hub',
+    ],
+    authors: { name: profile.name, url },
+    creator: profile.name,
+    publisher: profile.name,
+    robots: { index: true, follow: true },
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'profile',
+      siteName: profile.name,
+      locale: 'en_US',
+      countryName: 'Indonesia',
+      images: [{ url: avatarUrl, alt: profile.name }],
+    },
+    twitter: { card: 'summary', title, description, images: [avatarUrl] },
   };
 }
 

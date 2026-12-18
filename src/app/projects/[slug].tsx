@@ -19,11 +19,14 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
   const project = projectBySlug(String(params.slug));
   if (!project) return null;
   const url = `${profile.siteUrl}/projects/${project.slug}`;
+  const avatarUrl = `${profile.siteUrl}/avatar.png`;
   return {
     title: `${project.title} · ${profile.name}`,
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: { title: project.title, description: project.summary, url, type: 'article' },
+    authors: { name: profile.name, url: profile.siteUrl },
+    openGraph: { title: project.title, description: project.summary, url, siteName: profile.name, type: 'article', images: avatarUrl },
+    twitter: { card: 'summary', title: project.title, description: project.summary, images: avatarUrl },
   };
 }
 

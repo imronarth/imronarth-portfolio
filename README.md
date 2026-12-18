@@ -9,7 +9,7 @@ The same code also runs as an iOS and Android app.
 - Every page is pre-rendered HTML with its own title, description, canonical URL and Open Graph tags.
 - Résumé: `public/Imron-Athoriq-Firjatulloh-CV.pdf`, generated from [`cv/cv.html`](cv/cv.html).
 
-The playground calls the [Auction Platform API](https://github.com/artysficial/auction-platform-api). When that API
+The playground calls the [Auction Platform API](https://github.com/imronarth/auction-platform-api). When that API
 is not configured or is asleep, it switches to an in-browser simulator with the same data and bidding rules, and
 labels the responses as simulated.
 

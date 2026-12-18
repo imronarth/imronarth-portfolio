@@ -72,7 +72,7 @@ export function Hero({ onExplore, onContact }: { onExplore: () => void; onContac
               <Text style={styles.badgeText}>{profile.availability}</Text>
             </View>
 
-            <Text style={styles.kicker} {...enter(1)}>{profile.role} · {profile.location}</Text>
+            <Text style={styles.kicker} {...enter(1)}>{profile.name} · {profile.role} · {profile.location}</Text>
 
             <Text role="heading" aria-level={1} accessibilityLabel={`${profile.name}, ${profile.role}. ${profile.headline.join(' ')}`} style={[styles.title, { fontSize: size, lineHeight: size * 1.02 }]} {...enter(2)}>
               {profile.headline[0]} {profile.headline[1]} <Text style={{ color: colors.accent }}>{profile.headline[2]}</Text>

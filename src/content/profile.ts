@@ -9,7 +9,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/imronaf/',
   github: 'https://github.com/imronarth',
   // public URL of the deployed site; used for canonical links and on native to open files
-  siteUrl: process.env.EXPO_PUBLIC_SITE_URL ?? 'https://imronarth.my.id',
+  siteUrl: (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://imronarth.my.id').replace(/\/+$/, ''),
   cv: '/Imron-Athoriq-Firjatulloh-CV.pdf',
   availability: 'Open to backend and full-stack roles',
 
